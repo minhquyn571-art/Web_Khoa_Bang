@@ -1,0 +1,522 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-navy-ink: #0F2942;
+  --color-navy-muted: #475E75;
+  --color-canvas-ice: #EBF1F6;
+  --color-sidebar-blue: #DFE9F2;
+  --color-thead-blue: #E2EDF7;
+  --color-ocean-blue: #1D4ED8;
+  --color-ocean-blue-edge: #1E3A8A;
+  --color-ocean-tint: #DBEAFE;
+  --color-emerald-green: #15803D;
+  --color-emerald-edge: #14532D;
+  --color-emerald-tint: #DCFCE7;
+  --color-sky-ocean: #0284C7;
+  --color-sky-ocean-edge: #075985;
+  --color-sky-tint: #E0F2FE;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #EBF1F6;
+    color: #0F2942;
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+
+  *:focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #1D4ED8;
+  }
+
+  ::selection {
+    background-color: #DBEAFE;
+    color: #0F2942;
+  }
+}
+
+.font-comic-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.024em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layer 1: Cool Ice Blue-Gray Canvas + Technical Dot Grid (#CBD8E4 @ 40%) */
+.academic-canvas {
+  background-color: #EBF1F6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='1.1' fill='%23CBD8E4' fill-opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 18px 18px;
+}
+
+/* Crisp 2.5D Section Panel (Zero blur, zero font-blurring 3D transform) */
+.panel-25d {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #0F2942;
+}
+
+.panel-25d-sub {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #B8C9DA;
+}
+
+/* Crisp 2.5D Hover Lift (sharp 2D offset, zero blurry text) */
+.panel-25d-hover {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel-25d-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #0F2942;
+}
+
+.panel-25d-hover:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #0F2942;
+}
+
+/* Extruded 3D Keycap Buttons */
+.btn-25d-secondary {
+  background-color: #FFFFFF;
+  color: #0F2942;
+  border: 1.5px solid #0F2942;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 #0F2942;
+  transform: translateY(0);
+  transition:
+    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.btn-25d-secondary:hover:not(:disabled) {
+  background-color: #F0F6FC;
+}
+
+.btn-25d-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #0F2942;
+}
+
+.btn-25d-primary {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 #1E3A8A, 0 3px 0 #0F2942;
+  transform: translateY(0);
+  transition:
+    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.btn-25d-primary:hover:not(:disabled) {
+  background-color: #1E40AF;
+}
+
+.btn-25d-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 #1E3A8A, 0 1px 0 #0F2942;
+}
+
+.btn-25d-teal {
+  background-color: #0284C7;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 #075985, 0 3px 0 #0F2942;
+  transform: translateY(0);
+  transition:
+    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.btn-25d-teal:hover:not(:disabled) {
+  background-color: #0369A1;
+}
+
+.btn-25d-teal:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 #075985, 0 1px 0 #0F2942;
+}
+
+.btn-25d-emerald {
+  background-color: #15803D;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 #14532D, 0 3px 0 #0F2942;
+  transform: translateY(0);
+  transition:
+    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.btn-25d-emerald:hover:not(:disabled) {
+  background-color: #166534;
+}
+
+.btn-25d-emerald:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 #14532D, 0 1px 0 #0F2942;
+}
+
+.btn-press-soft {
+  transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-press-soft:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* 3D Attendance Mechanical Keycaps (34px x 30px, 4px radius) */
+.keycap-25d {
+  width: 34px;
+  height: 30px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.keycap-25d-idle {
+  background-color: #FFFFFF;
+  color: #475E75;
+  border: 1.5px solid #94A3B8;
+  box-shadow: 0 2px 0 #94A3B8;
+  transform: translateY(0);
+}
+
+.keycap-25d-idle:hover {
+  background-color: #F0F6FC;
+  color: #0F2942;
+  border-color: #0F2942;
+  box-shadow: 0 2px 0 #0F2942;
+}
+
+.keycap-25d-idle:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #0F2942;
+}
+
+.keycap-25d-x-active {
+  background-color: #15803D;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  box-shadow: inset 0 -2px 0 #14532D, 0 1px 0 #0F2942;
+  transform: translateY(1px);
+}
+
+.keycap-25d-o-active {
+  background-color: #0F766E;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  box-shadow: inset 0 -2px 0 #115E59, 0 1px 0 #0F2942;
+  transform: translateY(1px);
+}
+
+.keycap-25d-p-active {
+  background-color: #0284C7;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  box-shadow: inset 0 -2px 0 #075985, 0 1px 0 #0F2942;
+  transform: translateY(1px);
+}
+
+.keycap-25d-n-active {
+  background-color: #0F2942;
+  color: #FFFFFF;
+  border: 1.5px solid #0F2942;
+  box-shadow: 0 1px 0 #091929;
+  transform: translateY(1px);
+}
+
+/* Flat Crisp Table Rows inside White Framed Panel */
+.academic-row {
+  transition: background-color 140ms ease;
+}
+
+.academic-row:hover {
+  background-color: #F0F6FC;
+}
+
+.academic-row td:first-child {
+  position: relative;
+}
+
+.academic-row td:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: #1D4ED8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.academic-row:hover td:first-child::before,
+.academic-row[data-expanded="true"] td:first-child::before {
+  transform: scaleX(1);
+}
+
+/* Animations */
+@keyframes propFloatA {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-4px, 6px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes propFloatB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10px, 8px, 0) rotate(-7deg);
+  }
+  100% {
+    transform: translate3d(6px, -6px, 0) rotate(5deg);
+  }
+}
+
+@keyframes hingeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes staggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blueFlash {
+  0% {
+    background-color: #DBEAFE;
+  }
+  70% {
+    background-color: #DBEAFE;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes isoBarGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-prop-float-a {
+  animation: propFloatA 20s ease-in-out infinite alternate;
+}
+
+.animate-prop-float-b {
+  animation: propFloatB 22s ease-in-out infinite alternate;
+}
+
+.animate-hinge-open {
+  animation: hingeReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal-pop {
+  animation: modalReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bubble-pop {
+  animation: bubblePop 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stagger-reveal {
+  opacity: 0;
+  animation: staggerReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-blue-flash {
+  animation: blueFlash 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-iso-grow {
+  transform-origin: center 134px;
+  animation: isoBarGrow 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EBF1F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475E75;
+  border: 1px solid #EBF1F6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0F2942;
+}
+
+/* Print A4 Stylesheet: Sharp 3D Isometric SVG bars, zero background heavy shadows */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F2942 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    transform: none !important;
+  }
+
+  #a4-report-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .panel-25d,
+  .panel-25d-sub {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .animate-iso-grow {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
